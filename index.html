@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Height Comparison Tool</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Hero Section -->
+<div class="hero">
+<button class="hero-btn" onclick="document.querySelector('.main-container').scrollIntoView({behavior:'smooth'})">Start Comparing Heights</button>
+<p class="example-text">Example: John (5'11" / 180 cm) vs Mike (5'6" / 168 cm) → John is 5 inches (12 cm) taller</p>
+</div>
+
+<!-- Main Container -->
+<div class="main-container">
+
+<!-- Left Panel -->
+<div class="panel">
+
+<h3><i class="fa fa-user-plus"></i> Add Person</h3>
+
+<label>Name (optional)</label>
+<input id="name" type="text" placeholder="Enter name...">
+
+<label>Height</label>
+<div class="height-inputs">
+<div class="height-field">
+<input id="feet" type="number" value="5" min="0" max="9">
+<span class="unit-label">ft</span>
+</div>
+<div class="height-field">
+<input id="inch" type="number" value="7" min="0" max="11">
+<span class="unit-label">inch</span>
+</div>
+</div>
+
+<!-- Hidden cm box for internal use -->
+<div id="cmBox" style="display:none">
+<input id="heightCm" type="number" value="170">
+</div>
+<div id="ftBox" style="display:none"></div>
+
+<div class="slider-row">
+<input type="range" id="slider" min="61" max="274" value="170">
+<span class="slider-cm" id="sliderValue">170 cm</span>
+</div>
+
+<label>Unit</label>
+<select id="unit" class="unit-select">
+<option value="cm">cm</option>
+<option value="ft" selected>ft / inch</option>
+</select>
+
+<label>Avatar</label>
+<div class="avatar-tabs">
+<button class="avatar-tab active" data-tab="male">Male</button>
+<button class="avatar-tab" data-tab="female">Female</button>
+<button class="avatar-tab" data-tab="child">Child</button>
+</div>
+
+<div class="avatarGrid" id="avatarMale">
+<div class="avatar selected" data-type="male1" style="background:#e8d4c0"></div>
+<div class="avatar" data-type="male2" style="background:#d4b896"></div>
+<div class="avatar" data-type="male3" style="background:#c4a882"></div>
+<div class="avatar" data-type="male4" style="background:#b89878"></div>
+<div class="avatar" data-type="male5" style="background:#e0c8b0"></div>
+<div class="avatar" data-type="male6" style="background:#d0b498"></div>
+<div class="avatar" data-type="male7" style="background:#c8a888"></div>
+<div class="avatar" data-type="male8" style="background:#bca080"></div>
+</div>
+
+<div class="avatarGrid" id="avatarFemale" style="display:none">
+<div class="avatar" data-type="female1" style="background:#f0d4d4"></div>
+<div class="avatar" data-type="female2" style="background:#e8c4c4"></div>
+<div class="avatar" data-type="female3" style="background:#deb8b8"></div>
+<div class="avatar" data-type="female4" style="background:#d4acac"></div>
+<div class="avatar" data-type="female5" style="background:#f0d0d0"></div>
+<div class="avatar" data-type="female6" style="background:#e8c0c0"></div>
+<div class="avatar" data-type="female7" style="background:#deb4b4"></div>
+<div class="avatar" data-type="female8" style="background:#d4a8a8"></div>
+</div>
+
+<div class="avatarGrid" id="avatarChild" style="display:none">
+<div class="avatar" data-type="child1" style="background:#d4e8d4"></div>
+<div class="avatar" data-type="child2" style="background:#c4dcc4"></div>
+<div class="avatar" data-type="child3" style="background:#b8d0b8"></div>
+<div class="avatar" data-type="child4" style="background:#acc4ac"></div>
+<div class="avatar" data-type="child5" style="background:#d0e4d0"></div>
+<div class="avatar" data-type="child6" style="background:#c0d8c0"></div>
+<div class="avatar" data-type="child7" style="background:#b4ccb4"></div>
+<div class="avatar" data-type="child8" style="background:#a8c0a8"></div>
+</div>
+
+<label>Upload Photo</label>
+<input type="file" id="photo" class="file-input">
+
+<button id="addBtn" class="add-btn"><i class="fa fa-plus"></i> Add Person</button>
+
+</div>
+
+<!-- Right: Chart Area -->
+<div class="chart-wrapper">
+
+<div class="chart-controls">
+<button id="undoBtn"><i class="fa fa-undo"></i> Undo</button>
+<button id="redoBtn"><i class="fa fa-redo"></i> Redo</button>
+<button id="editBtn"><i class="fa fa-pen"></i> Edit</button>
+<button id="clearBtn"><i class="fa fa-trash"></i> Clear All</button>
+</div>
+
+<div class="chart">
+<div id="scale"></div>
+<div id="grid"></div>
+<div id="ruler"></div>
+<div id="people"></div>
+<div class="floor">
+<div class="floor-scene"></div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- Results & Share -->
+<div class="bottom-bar">
+<div class="results" id="results"></div>
+
+<div class="shareBar">
+<button id="downloadBtn" class="share-btn"><i class="fa fa-download"></i> Download Image</button>
+<button id="copyBtn" class="share-btn"><i class="fa fa-link"></i> Copy Link</button>
+<div class="share-dropdown">
+<button class="share-btn share-toggle"><i class="fa fa-share"></i> Share Image</button>
+<div class="share-menu" id="shareMenu">
+<button onclick="share('facebook')"><i class="fab fa-facebook" style="color:#1877F2"></i> Facebook</button>
+<button onclick="share('twitter')"><i class="fab fa-twitter" style="color:#1DA1F2"></i> Twitter</button>
+<button onclick="share('whatsapp')"><i class="fab fa-whatsapp" style="color:#25D366"></i> WhatsApp</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Bottom Controls -->
+<div class="bottom-controls">
+<button onclick="document.getElementById('undoBtn').click()"><i class="fa fa-undo"></i> Undo</button>
+<button onclick="document.getElementById('redoBtn').click()"><i class="fa fa-redo"></i> Redo</button>
+<button onclick="document.getElementById('editBtn').click()"><i class="fa fa-trash"></i> Edit</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+<script>
+// Avatar tabs
+document.querySelectorAll('.avatar-tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.avatar-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('avatarMale').style.display = 'none';
+    document.getElementById('avatarFemale').style.display = 'none';
+    document.getElementById('avatarChild').style.display = 'none';
+    document.getElementById('avatar' + tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1)).style.display = 'grid';
+  };
+});
+
+// Share menu toggle
+document.querySelector('.share-toggle').onclick = (e) => {
+  e.stopPropagation();
+  document.getElementById('shareMenu').classList.toggle('show');
+};
+document.addEventListener('click', () => {
+  document.getElementById('shareMenu').classList.remove('show');
+});
+
+// Sync slider with ft/inch display
+const sliderEl = document.getElementById('slider');
+const sliderVal = document.getElementById('sliderValue');
+const feetEl = document.getElementById('feet');
+const inchEl = document.getElementById('inch');
+const heightCmEl = document.getElementById('heightCm');
+
+function cmToFtIn(cm) {
+  let totalInches = cm / 2.54;
+  let ft = Math.floor(totalInches / 12);
+  let inc = Math.round(totalInches % 12);
+  if (inc === 12) { ft++; inc = 0; }
+  return { ft, inc };
+}
+
+function ftInToCm(ft, inc) {
+  return (ft * 30.48) + (inc * 2.54);
+}
+
+sliderEl.oninput = function() {
+  let cm = parseInt(this.value);
+  heightCmEl.value = cm;
+  let conv = cmToFtIn(cm);
+  feetEl.value = conv.ft;
+  inchEl.value = conv.inc;
+  sliderVal.textContent = cm + ' cm';
+};
+
+feetEl.oninput = inchEl.oninput = function() {
+  let cm = Math.round(ftInToCm(parseInt(feetEl.value)||0, parseInt(inchEl.value)||0));
+  heightCmEl.value = cm;
+  sliderEl.value = cm;
+  sliderVal.textContent = cm + ' cm';
+};
+
+// Unit toggle: show/hide cm vs ft/inch fields
+const unitSelect = document.getElementById('unit');
+const heightInputsDiv = document.querySelector('.height-inputs');
+const cmBoxDiv = document.getElementById('cmBox');
+
+unitSelect.onchange = function() {
+  if (this.value === 'cm') {
+    heightInputsDiv.style.display = 'none';
+    cmBoxDiv.style.display = 'block';
+  } else {
+    heightInputsDiv.style.display = 'flex';
+    cmBoxDiv.style.display = 'none';
+  }
+};
+
+// Sync cm input with slider too
+heightCmEl.oninput = function() {
+  let cm = parseInt(this.value) || 0;
+  sliderEl.value = cm;
+  sliderVal.textContent = cm + ' cm';
+  let conv = cmToFtIn(cm);
+  feetEl.value = conv.ft;
+  inchEl.value = conv.inc;
+};
+</script>
+
+</body>
+</html>
