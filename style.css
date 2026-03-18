@@ -553,7 +553,7 @@ body {
 #scale {
   position: absolute;
   left: 0;
-  top: 0;
+  top: 20px;
   bottom: 50px;
   width: 120px;
   background: transparent;
