@@ -1,0 +1,65 @@
+1. Hader and example at top should be on left side not in middle.
+
+2. The starting number 2'0" should not be under the base line, should be a bit above the floor
+
+3. Remove the undo redo and edit from the left bottom
+
+4. Unit field should be above the height section
+
+5. Upload image section doesn't upload the exact uploaded image, give the dummy picture
+
+6. Avatar on scale isn't touching the floor/basline
+
+7. Fields for height are not properly giving the increment or decrement of numbers
+‎Also,
+
+‎The words ft and inch in these 2 fields are not well aligned matlb wo Jo number increment ar decrement k liy use ho rha sign side pr in fields m in k peech likha aa rha ye ft and inch
+
+8. Distance is too much between the avatars Thora km gap Hina chahiy avatar m bht dur dur lgty bht close na ho but Thor distance km hona chahiy
+
+9. Results Jo shown hoty like the person is tallest ye b left align hony chahiy not like aik middle ar phir aik left
+
+*Tool Color Correction*
+
+Header Button
+#2563EB
+
+Sky Background (scale)
+#DBEAFE
+
+Ground Baseline
+#84CC16
+Optional gradient:
+Top: #A3E635
+Bottom: #65A30D
+
+Page Background:
+#F8FAFC
+
+lines/text on the scale:
+#64748B
+
+Add a very thin separator between sky and ground so the transition looks cleaner:
+border-top: 2px solid rgba(0,0,0,0.05);
+
+
+⚡ One small bonus tip:
+If the baseline overlaps the characters’ feet, add a tiny shadow under each character.
+example:
+box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+This makes them look grounded and realistic.
+_________________________
+
+UI layer
+
+Buttons → blue
+Scene layer
+Sky → light blue
+Ground → soft green
+
+This separation actually makes the interface feel more premium and intentional.
+Edit and delete icons when cursor Kisi avatar  pr jata hai 
+
+Matlb avatar ko click krny pr b edit or del kr skty ar click kry bina b agr us pr cursor jata to ye 2 options in a small box sho ho head top pr neechy ni
+
+Ar Jo person k name ar height show Hoti wo b head to pr ho neechy nhi, ar Jo head top pr line ho small to Thora thin ho itna bold ni

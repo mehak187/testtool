@@ -11,8 +11,11 @@
 
 <!-- Hero Section -->
 <div class="hero">
+<div class="hero-inner">
+<h1 class="hero-title">Height Comparison Tool</h1>
 <button class="hero-btn" onclick="document.querySelector('.main-container').scrollIntoView({behavior:'smooth'})">Start Comparing Heights</button>
 <p class="example-text">Example: John (5'11" / 180 cm) vs Mike (5'6" / 168 cm) → John is 5 inches (12 cm) taller</p>
+</div>
 </div>
 
 <!-- Main Container -->
@@ -26,15 +29,29 @@
 <label>Name (optional)</label>
 <input id="name" type="text" placeholder="Enter name...">
 
+<label>Unit</label>
+<select id="unit" class="unit-select">
+<option value="cm">cm</option>
+<option value="ft" selected>ft / inch</option>
+</select>
+
 <label>Height</label>
 <div class="height-inputs">
-<div class="height-field">
+<div class="height-field-group">
+<span class="field-label">ft</span>
+<div class="field-controls">
+<button type="button" class="field-btn minus" onclick="stepField('feet',-1)">-</button>
 <input id="feet" type="number" value="5" min="0" max="9">
-<span class="unit-label">ft</span>
+<button type="button" class="field-btn plus" onclick="stepField('feet',1)">+</button>
 </div>
-<div class="height-field">
+</div>
+<div class="height-field-group">
+<span class="field-label">inch</span>
+<div class="field-controls">
+<button type="button" class="field-btn minus" onclick="stepField('inch',-1)">-</button>
 <input id="inch" type="number" value="7" min="0" max="11">
-<span class="unit-label">inch</span>
+<button type="button" class="field-btn plus" onclick="stepField('inch',1)">+</button>
+</div>
 </div>
 </div>
 
@@ -45,58 +62,48 @@
 <div id="ftBox" style="display:none"></div>
 
 <div class="slider-row">
-<input type="range" id="slider" min="61" max="274" value="170">
+<input type="range" id="slider" min="50" max="274" value="170">
 <span class="slider-cm" id="sliderValue">170 cm</span>
 </div>
 
-<label>Unit</label>
-<select id="unit" class="unit-select">
-<option value="cm">cm</option>
-<option value="ft" selected>ft / inch</option>
-</select>
-
-<label>Avatar</label>
+<div class="avatar-dropdown">
+<div class="avatar-dropdown-header" id="avatarDropdownToggle">
+<span><i class="fa fa-user"></i> Choose Avatar</span>
+<i class="fa fa-chevron-down avatar-dropdown-arrow"></i>
+</div>
+<div class="avatar-dropdown-content" id="avatarDropdownContent">
 <div class="avatar-tabs">
 <button class="avatar-tab active" data-tab="male">Male</button>
 <button class="avatar-tab" data-tab="female">Female</button>
 <button class="avatar-tab" data-tab="child">Child</button>
 </div>
 
-<div class="avatarGrid" id="avatarMale">
-<div class="avatar selected" data-type="male1" style="background:#e8d4c0"></div>
-<div class="avatar" data-type="male2" style="background:#d4b896"></div>
-<div class="avatar" data-type="male3" style="background:#c4a882"></div>
-<div class="avatar" data-type="male4" style="background:#b89878"></div>
-<div class="avatar" data-type="male5" style="background:#e0c8b0"></div>
-<div class="avatar" data-type="male6" style="background:#d0b498"></div>
-<div class="avatar" data-type="male7" style="background:#c8a888"></div>
-<div class="avatar" data-type="male8" style="background:#bca080"></div>
+<!-- Color Picker -->
+<div class="color-picker" id="colorPicker">
+<div class="color-dot selected" data-color="#F39C12" style="background:#F39C12"></div>
+<div class="color-dot" data-color="#E74C3C" style="background:#E74C3C"></div>
+<div class="color-dot" data-color="#1ABC9C" style="background:#1ABC9C"></div>
+<div class="color-dot" data-color="#8E44AD" style="background:#8E44AD"></div>
+<div class="color-dot" data-color="#E91E90" style="background:#E91E90"></div>
+<div class="color-dot" data-color="#6C3483" style="background:#6C3483"></div>
+<div class="color-dot" data-color="#2563EB" style="background:#2563EB"></div>
+<div class="color-dot" data-color="#27AE60" style="background:#27AE60"></div>
 </div>
 
-<div class="avatarGrid" id="avatarFemale" style="display:none">
-<div class="avatar" data-type="female1" style="background:#f0d4d4"></div>
-<div class="avatar" data-type="female2" style="background:#e8c4c4"></div>
-<div class="avatar" data-type="female3" style="background:#deb8b8"></div>
-<div class="avatar" data-type="female4" style="background:#d4acac"></div>
-<div class="avatar" data-type="female5" style="background:#f0d0d0"></div>
-<div class="avatar" data-type="female6" style="background:#e8c0c0"></div>
-<div class="avatar" data-type="female7" style="background:#deb4b4"></div>
-<div class="avatar" data-type="female8" style="background:#d4a8a8"></div>
+<!-- Avatar SVG Grid -->
+<p class="avatar-grid-label">Select avatar</p>
+<div class="avatarGrid" id="avatarMale"></div>
+<div class="avatarGrid" id="avatarFemale" style="display:none"></div>
+<div class="avatarGrid" id="avatarChild" style="display:none"></div>
 </div>
-
-<div class="avatarGrid" id="avatarChild" style="display:none">
-<div class="avatar" data-type="child1" style="background:#d4e8d4"></div>
-<div class="avatar" data-type="child2" style="background:#c4dcc4"></div>
-<div class="avatar" data-type="child3" style="background:#b8d0b8"></div>
-<div class="avatar" data-type="child4" style="background:#acc4ac"></div>
-<div class="avatar" data-type="child5" style="background:#d0e4d0"></div>
-<div class="avatar" data-type="child6" style="background:#c0d8c0"></div>
-<div class="avatar" data-type="child7" style="background:#b4ccb4"></div>
-<div class="avatar" data-type="child8" style="background:#a8c0a8"></div>
 </div>
 
 <label>Upload Photo</label>
-<input type="file" id="photo" class="file-input">
+<input type="file" id="photo" class="file-input" accept="image/*">
+<div id="photoPreview" class="photo-preview" style="display:none;">
+<img id="photoPreviewImg" src="" alt="Preview">
+<button type="button" id="removePhoto" class="remove-photo-btn"><i class="fa fa-times"></i></button>
+</div>
 
 <button id="addBtn" class="add-btn"><i class="fa fa-plus"></i> Add Person</button>
 
@@ -144,16 +151,19 @@
 </div>
 </div>
 
-<!-- Bottom Controls -->
-<div class="bottom-controls">
-<button onclick="document.getElementById('undoBtn').click()"><i class="fa fa-undo"></i> Undo</button>
-<button onclick="document.getElementById('redoBtn').click()"><i class="fa fa-redo"></i> Redo</button>
-<button onclick="document.getElementById('editBtn').click()"><i class="fa fa-trash"></i> Edit</button>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="script.js"></script>
 <script>
+// Build avatar SVG grids
+buildAvatarGrids();
+
+// Avatar dropdown toggle
+document.getElementById('avatarDropdownToggle').onclick = () => {
+  let dropdown = document.querySelector('.avatar-dropdown');
+  dropdown.classList.toggle('open');
+};
+
 // Avatar tabs
 document.querySelectorAll('.avatar-tab').forEach(tab => {
   tab.onclick = () => {
@@ -166,6 +176,16 @@ document.querySelectorAll('.avatar-tab').forEach(tab => {
   };
 });
 
+// Color picker
+document.querySelectorAll('.color-dot').forEach(dot => {
+  dot.onclick = () => {
+    document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+    dot.classList.add('selected');
+    // Update avatar previews with new color
+    updateAvatarColors(dot.dataset.color);
+  };
+});
+
 // Share menu toggle
 document.querySelector('.share-toggle').onclick = (e) => {
   e.stopPropagation();
@@ -174,6 +194,19 @@ document.querySelector('.share-toggle').onclick = (e) => {
 document.addEventListener('click', () => {
   document.getElementById('shareMenu').classList.remove('show');
 });
+
+// Step field increment/decrement
+function stepField(id, dir) {
+  const el = document.getElementById(id);
+  let val = parseInt(el.value) || 0;
+  let min = parseInt(el.min);
+  let max = parseInt(el.max);
+  val += dir;
+  if (val < min) val = min;
+  if (val > max) val = max;
+  el.value = val;
+  el.dispatchEvent(new Event('input'));
+}
 
 // Sync slider with ft/inch display
 const sliderEl = document.getElementById('slider');
@@ -233,6 +266,29 @@ heightCmEl.oninput = function() {
   let conv = cmToFtIn(cm);
   feetEl.value = conv.ft;
   inchEl.value = conv.inc;
+};
+
+// Photo preview
+const photoInput = document.getElementById('photo');
+const photoPreview = document.getElementById('photoPreview');
+const photoPreviewImg = document.getElementById('photoPreviewImg');
+const removePhotoBtn = document.getElementById('removePhoto');
+
+photoInput.onchange = function() {
+  if (this.files && this.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      photoPreviewImg.src = e.target.result;
+      photoPreview.style.display = 'block';
+    };
+    reader.readAsDataURL(this.files[0]);
+  }
+};
+
+removePhotoBtn.onclick = function() {
+  photoInput.value = '';
+  photoPreview.style.display = 'none';
+  photoPreviewImg.src = '';
 };
 </script>
 

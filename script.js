@@ -1,4 +1,4 @@
-const MIN = 61
+const MIN = 50
 const MAX = 274
 
 let people=[]
@@ -61,13 +61,17 @@ tick.style.bottom=pos+"%"
 ruler.appendChild(tick)
 }
 
+}
+
+buildScale()
+
 function repositionRuler(){
-// Move ruler behind tallest person
+let ruler=document.getElementById("ruler")
 if(people.length>0){
 let chartW=document.querySelector(".chart").offsetWidth
 let sw=120
 let aw=chartW-sw
-let pw=100,g=20
+let pw=100,g=25
 let sorted2=[...people].sort((a,b)=>b.height-a.height)
 let tpw=sorted2.length*pw+(sorted2.length-1)*g
 let sx=sw+(aw-tpw)/2
@@ -78,10 +82,6 @@ ruler.style.left="50%"
 ruler.style.transform="translateX(-50%)"
 }
 }
-
-}
-
-buildScale()
 
 const unit=document.getElementById("unit")
 const cmBox=document.getElementById("cmBox")
@@ -102,12 +102,9 @@ ftBox.style.display="block"
 
 // slider sync is handled in index.html inline script
 
-document.querySelectorAll(".avatar").forEach(a=>{
-a.onclick=()=>{
-document.querySelectorAll(".avatar").forEach(x=>x.classList.remove("selected"))
-a.classList.add("selected")
-}
-})
+// Selected avatar state
+let selectedAvatarVariant = "male1"
+let selectedAvatarColor = "#F39C12"
 
 document.getElementById("addBtn").onclick=()=>{
 
@@ -130,10 +127,12 @@ let file=document.getElementById("photo").files[0]
 let img=null
 if(file) img=URL.createObjectURL(file)
 
-// Get selected avatar type
+// Get selected avatar type and color
 let avatarType="male"
 let activeTab=document.querySelector(".avatar-tab.active")
 if(activeTab) avatarType=activeTab.dataset.tab
+let avatarVariant=selectedAvatarVariant
+let avatarColor=selectedAvatarColor
 
 history.push(people.map(p=>({...p})))
 redoStack=[]
@@ -143,11 +142,13 @@ if(editingIndex>=0){
 people[editingIndex].name=name
 people[editingIndex].height=height
 people[editingIndex].avatarType=avatarType
+people[editingIndex].avatarVariant=avatarVariant
+people[editingIndex].avatarColor=avatarColor
 if(img) people[editingIndex].img=img
 cancelEdit()
 } else {
 // ADD new person
-people.push({name,height,img,avatarType})
+people.push({name,height,img,avatarType,avatarVariant,avatarColor})
 }
 
 document.getElementById("name").value=""
@@ -156,77 +157,105 @@ render()
 
 }
 
-// SVG human figure generators
-function makeMaleSVG(skin,shirt,pants){
-return '<svg viewBox="0 0 100 260" xmlns="http://www.w3.org/2000/svg">'
-+'<circle cx="50" cy="28" r="22" fill="'+skin+'"/>'
-+'<ellipse cx="50" cy="12" rx="22" ry="8" fill="#5D4037"/>'
-+'<circle cx="40" cy="28" r="2" fill="#333"/>'
-+'<circle cx="60" cy="28" r="2" fill="#333"/>'
-+'<path d="M45 38 Q50 42 55 38" stroke="#333" fill="none" stroke-width="1.5"/>'
-+'<rect x="30" y="50" width="40" height="70" rx="8" fill="'+shirt+'"/>'
-+'<rect x="22" y="55" width="16" height="50" rx="6" fill="'+shirt+'"/>'
-+'<rect x="62" y="55" width="16" height="50" rx="6" fill="'+shirt+'"/>'
-+'<rect x="14" y="100" width="12" height="8" rx="4" fill="'+skin+'"/>'
-+'<rect x="74" y="100" width="12" height="8" rx="4" fill="'+skin+'"/>'
-+'<rect x="32" y="118" width="16" height="90" rx="6" fill="'+pants+'"/>'
-+'<rect x="52" y="118" width="16" height="90" rx="6" fill="'+pants+'"/>'
-+'<rect x="28" y="205" width="20" height="12" rx="4" fill="#fff"/>'
-+'<rect x="52" y="205" width="20" height="12" rx="4" fill="#fff"/>'
-+'</svg>'
+// SVG silhouette generators — single color fill
+// Male variants: slim, average, athletic, heavy
+function makeMaleSVG1(c){ // slim
+return '<svg viewBox="0 0 100 203" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="18" fill="'+c+'"/><rect x="35" y="42" width="30" height="65" rx="10" fill="'+c+'"/><rect x="25" y="47" width="14" height="48" rx="5" fill="'+c+'"/><rect x="61" y="47" width="14" height="48" rx="5" fill="'+c+'"/><rect x="36" y="105" width="13" height="90" rx="5" fill="'+c+'"/><rect x="51" y="105" width="13" height="90" rx="5" fill="'+c+'"/><ellipse cx="42" cy="198" rx="10" ry="5" fill="'+c+'"/><ellipse cx="58" cy="198" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG2(c){ // average
+return '<svg viewBox="0 0 100 207" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="20" fill="'+c+'"/><rect x="30" y="44" width="40" height="70" rx="12" fill="'+c+'"/><rect x="20" y="50" width="16" height="50" rx="6" fill="'+c+'"/><rect x="64" y="50" width="16" height="50" rx="6" fill="'+c+'"/><rect x="33" y="112" width="15" height="88" rx="6" fill="'+c+'"/><rect x="52" y="112" width="15" height="88" rx="6" fill="'+c+'"/><ellipse cx="40" cy="202" rx="11" ry="5" fill="'+c+'"/><ellipse cx="60" cy="202" rx="11" ry="5" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG3(c){ // athletic
+return '<svg viewBox="0 0 100 211" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="20" fill="'+c+'"/><path d="M25 44 Q30 40 50 42 Q70 40 75 44 L72 115 Q60 120 50 120 Q40 120 28 115 Z" fill="'+c+'"/><rect x="16" y="46" width="18" height="54" rx="7" fill="'+c+'"/><rect x="66" y="46" width="18" height="54" rx="7" fill="'+c+'"/><rect x="32" y="115" width="16" height="88" rx="6" fill="'+c+'"/><rect x="52" y="115" width="16" height="88" rx="6" fill="'+c+'"/><ellipse cx="40" cy="206" rx="11" ry="5" fill="'+c+'"/><ellipse cx="60" cy="206" rx="11" ry="5" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG4(c){ // heavy
+return '<svg viewBox="0 0 100 208" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="20" fill="'+c+'"/><ellipse cx="50" cy="82" rx="28" ry="40" fill="'+c+'"/><rect x="18" y="50" width="18" height="52" rx="7" fill="'+c+'"/><rect x="64" y="50" width="18" height="52" rx="7" fill="'+c+'"/><rect x="30" y="118" width="17" height="82" rx="7" fill="'+c+'"/><rect x="53" y="118" width="17" height="82" rx="7" fill="'+c+'"/><ellipse cx="38" cy="203" rx="12" ry="5" fill="'+c+'"/><ellipse cx="62" cy="203" rx="12" ry="5" fill="'+c+'"/></svg>'
 }
 
-function makeFemaleSVG(skin,top,bottom){
-return '<svg viewBox="0 0 100 260" xmlns="http://www.w3.org/2000/svg">'
-+'<circle cx="50" cy="28" r="20" fill="'+skin+'"/>'
-+'<ellipse cx="50" cy="14" rx="22" ry="10" fill="#5D4037"/>'
-+'<path d="M28 20 Q26 50 30 60" stroke="#5D4037" fill="none" stroke-width="4"/>'
-+'<path d="M72 20 Q74 50 70 60" stroke="#5D4037" fill="none" stroke-width="4"/>'
-+'<circle cx="42" cy="28" r="2" fill="#333"/>'
-+'<circle cx="58" cy="28" r="2" fill="#333"/>'
-+'<path d="M46 37 Q50 40 54 37" stroke="#c0392b" fill="none" stroke-width="1.5"/>'
-+'<path d="M30 50 L25 55 L35 120 L50 125 L65 120 L75 55 L70 50 Z" fill="'+top+'"/>'
-+'<rect x="20" y="55" width="14" height="45" rx="5" fill="'+top+'"/>'
-+'<rect x="66" y="55" width="14" height="45" rx="5" fill="'+top+'"/>'
-+'<rect x="12" y="96" width="12" height="6" rx="3" fill="'+skin+'"/>'
-+'<rect x="76" y="96" width="12" height="6" rx="3" fill="'+skin+'"/>'
-+'<rect x="34" y="120" width="14" height="85" rx="5" fill="'+bottom+'"/>'
-+'<rect x="52" y="120" width="14" height="85" rx="5" fill="'+bottom+'"/>'
-+'<rect x="30" y="202" width="18" height="10" rx="4" fill="#fff"/>'
-+'<rect x="52" y="202" width="18" height="10" rx="4" fill="#fff"/>'
-+'</svg>'
+// Female variants: slim, average, curvy, formal
+function makeFemaleSVG1(c){ // slim
+return '<svg viewBox="0 0 100 204" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="17" fill="'+c+'"/><path d="M36 38 Q32 40 34 70 L38 110 Q44 115 50 115 Q56 115 62 110 L66 70 Q68 40 64 38 Z" fill="'+c+'"/><rect x="24" y="42" width="14" height="44" rx="5" fill="'+c+'"/><rect x="62" y="42" width="14" height="44" rx="5" fill="'+c+'"/><rect x="37" y="110" width="12" height="88" rx="5" fill="'+c+'"/><rect x="51" y="110" width="12" height="88" rx="5" fill="'+c+'"/><ellipse cx="43" cy="200" rx="9" ry="4" fill="'+c+'"/><ellipse cx="57" cy="200" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG2(c){ // average
+return '<svg viewBox="0 0 100 207" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M33 40 L28 48 L36 115 Q43 120 50 120 Q57 120 64 115 L72 48 L67 40 Z" fill="'+c+'"/><rect x="20" y="44" width="14" height="46" rx="5" fill="'+c+'"/><rect x="66" y="44" width="14" height="46" rx="5" fill="'+c+'"/><rect x="36" y="115" width="13" height="85" rx="5" fill="'+c+'"/><rect x="51" y="115" width="13" height="85" rx="5" fill="'+c+'"/><ellipse cx="42" cy="202" rx="10" ry="5" fill="'+c+'"/><ellipse cx="58" cy="202" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG3(c){ // curvy
+return '<svg viewBox="0 0 100 208" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M32 40 L26 50 Q28 75 35 85 Q28 95 32 120 Q42 126 50 126 Q58 126 68 120 Q72 95 65 85 Q72 75 74 50 L68 40 Z" fill="'+c+'"/><rect x="18" y="44" width="14" height="46" rx="5" fill="'+c+'"/><rect x="68" y="44" width="14" height="46" rx="5" fill="'+c+'"/><rect x="35" y="120" width="14" height="80" rx="6" fill="'+c+'"/><rect x="51" y="120" width="14" height="80" rx="6" fill="'+c+'"/><ellipse cx="42" cy="203" rx="10" ry="5" fill="'+c+'"/><ellipse cx="58" cy="203" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG4(c){ // dress/formal
+return '<svg viewBox="0 0 100 206" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M34 40 L30 46 Q28 60 32 75 L20 200 Q35 206 50 206 Q65 206 80 200 L68 75 Q72 60 70 46 L66 40 Z" fill="'+c+'"/><rect x="20" y="44" width="14" height="44" rx="5" fill="'+c+'"/><rect x="66" y="44" width="14" height="44" rx="5" fill="'+c+'"/></svg>'
 }
 
-function makeChildSVG(skin,shirt,pants){
-return '<svg viewBox="0 0 80 220" xmlns="http://www.w3.org/2000/svg">'
-+'<circle cx="40" cy="28" r="22" fill="'+skin+'"/>'
-+'<ellipse cx="40" cy="12" rx="20" ry="8" fill="#5D4037"/>'
-+'<circle cx="33" cy="28" r="2.5" fill="#333"/>'
-+'<circle cx="47" cy="28" r="2.5" fill="#333"/>'
-+'<path d="M36 38 Q40 42 44 38" stroke="#333" fill="none" stroke-width="1.5"/>'
-+'<rect x="22" y="50" width="36" height="60" rx="8" fill="'+shirt+'"/>'
-+'<rect x="14" y="55" width="14" height="40" rx="5" fill="'+shirt+'"/>'
-+'<rect x="52" y="55" width="14" height="40" rx="5" fill="'+shirt+'"/>'
-+'<rect x="8" y="90" width="10" height="7" rx="3" fill="'+skin+'"/>'
-+'<rect x="62" y="90" width="10" height="7" rx="3" fill="'+skin+'"/>'
-+'<rect x="24" y="108" width="14" height="70" rx="5" fill="'+pants+'"/>'
-+'<rect x="42" y="108" width="14" height="70" rx="5" fill="'+pants+'"/>'
-+'<rect x="20" y="175" width="18" height="10" rx="4" fill="#fff"/>'
-+'<rect x="42" y="175" width="18" height="10" rx="4" fill="#fff"/>'
-+'</svg>'
+// Child variants
+function makeChildSVG1(c){ // small
+return '<svg viewBox="0 0 80 170" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="24" r="20" fill="'+c+'"/><rect x="24" y="46" width="32" height="55" rx="10" fill="'+c+'"/><rect x="14" y="50" width="14" height="38" rx="5" fill="'+c+'"/><rect x="52" y="50" width="14" height="38" rx="5" fill="'+c+'"/><rect x="26" y="98" width="12" height="65" rx="5" fill="'+c+'"/><rect x="42" y="98" width="12" height="65" rx="5" fill="'+c+'"/><ellipse cx="32" cy="166" rx="9" ry="4" fill="'+c+'"/><ellipse cx="48" cy="166" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG2(c){ // average
+return '<svg viewBox="0 0 80 178" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="24" r="22" fill="'+c+'"/><rect x="22" y="48" width="36" height="58" rx="12" fill="'+c+'"/><rect x="12" y="52" width="15" height="40" rx="5" fill="'+c+'"/><rect x="53" y="52" width="15" height="40" rx="5" fill="'+c+'"/><rect x="25" y="104" width="13" height="68" rx="5" fill="'+c+'"/><rect x="42" y="104" width="13" height="68" rx="5" fill="'+c+'"/><ellipse cx="31" cy="174" rx="10" ry="4" fill="'+c+'"/><ellipse cx="49" cy="174" rx="10" ry="4" fill="'+c+'"/></svg>'
 }
 
-// Color schemes for people
-let figureStyles=[
-{skin:"#F5D0A9",shirt:"#5B9BD5",pants:"#1B3A5C"},
-{skin:"#F5D0A9",shirt:"#C0392B",pants:"#1B3A5C"},
-{skin:"#E8C39E",shirt:"#E67E22",pants:"#2C3E50"},
-{skin:"#F5D0A9",shirt:"#27AE60",pants:"#34495E"},
-{skin:"#D4A574",shirt:"#9B59B6",pants:"#2C3E50"},
-{skin:"#F5D0A9",shirt:"#F39C12",pants:"#7F8C8D"},
-{skin:"#E8C39E",shirt:"#1ABC9C",pants:"#2C3E50"},
-{skin:"#F5D0A9",shirt:"#E74C3C",pants:"#34495E"}
-]
+// Avatar variant registry
+const avatarVariants = {
+male1: makeMaleSVG1, male2: makeMaleSVG2, male3: makeMaleSVG3, male4: makeMaleSVG4,
+female1: makeFemaleSVG1, female2: makeFemaleSVG2, female3: makeFemaleSVG3, female4: makeFemaleSVG4,
+child1: makeChildSVG1, child2: makeChildSVG2
+}
+
+// Build avatar selection grids with SVG thumbnails
+function buildAvatarGrids(){
+let color = selectedAvatarColor
+let maleGrid = document.getElementById("avatarMale")
+let femaleGrid = document.getElementById("avatarFemale")
+let childGrid = document.getElementById("avatarChild")
+
+maleGrid.innerHTML=""
+femaleGrid.innerHTML=""
+childGrid.innerHTML=""
+
+;["male1","male2","male3","male4"].forEach((v,i)=>{
+let div = document.createElement("div")
+div.className = "avatar" + (v===selectedAvatarVariant?" selected":"")
+div.dataset.variant = v
+div.innerHTML = avatarVariants[v](color)
+div.onclick = ()=>{
+document.querySelectorAll(".avatar").forEach(x=>x.classList.remove("selected"))
+div.classList.add("selected")
+selectedAvatarVariant = v
+}
+maleGrid.appendChild(div)
+})
+
+;["female1","female2","female3","female4"].forEach((v,i)=>{
+let div = document.createElement("div")
+div.className = "avatar" + (v===selectedAvatarVariant?" selected":"")
+div.dataset.variant = v
+div.innerHTML = avatarVariants[v](color)
+div.onclick = ()=>{
+document.querySelectorAll(".avatar").forEach(x=>x.classList.remove("selected"))
+div.classList.add("selected")
+selectedAvatarVariant = v
+}
+femaleGrid.appendChild(div)
+})
+
+;["child1","child2"].forEach((v,i)=>{
+let div = document.createElement("div")
+div.className = "avatar" + (v===selectedAvatarVariant?" selected":"")
+div.dataset.variant = v
+div.innerHTML = avatarVariants[v](color)
+div.onclick = ()=>{
+document.querySelectorAll(".avatar").forEach(x=>x.classList.remove("selected"))
+div.classList.add("selected")
+selectedAvatarVariant = v
+}
+childGrid.appendChild(div)
+})
+}
+
+function updateAvatarColors(color){
+selectedAvatarColor = color
+buildAvatarGrids()
+}
 
 function render(){
 
@@ -241,14 +270,13 @@ let chartWidth=document.querySelector(".chart").offsetWidth
 let scaleWidth=120
 let availWidth=chartWidth-scaleWidth
 let personWidth=100
-let gap=50
+let gap=25
 let totalPeopleWidth=sorted.length*personWidth+(sorted.length-1)*gap
 let startX=scaleWidth+(availWidth-totalPeopleWidth)/2
 
 sorted.forEach((p,i)=>{
 
 let pos=(p.height-MIN)/(MAX-MIN)*100
-let style=figureStyles[i%figureStyles.length]
 
 let div=document.createElement("div")
 div.className="person"
@@ -261,10 +289,17 @@ div.style.height=pos+"%"
 let figDiv=document.createElement("div")
 figDiv.className="personFigure"
 
+let variant=p.avatarVariant||"male2"
+let color=p.avatarColor||"#F39C12"
+let svgFn=avatarVariants[variant]
+if(!svgFn){
+// fallback based on avatarType
 let type=p.avatarType||"male"
-if(type==="male") figDiv.innerHTML=makeMaleSVG(style.skin,style.shirt,style.pants)
-else if(type==="female") figDiv.innerHTML=makeFemaleSVG(style.skin,style.shirt,style.pants)
-else figDiv.innerHTML=makeChildSVG(style.skin,style.shirt,style.pants)
+if(type==="female") svgFn=makeFemaleSVG2
+else if(type==="child") svgFn=makeChildSVG1
+else svgFn=makeMaleSVG2
+}
+figDiv.innerHTML=svgFn(color)
 
 div.appendChild(figDiv)
 
@@ -293,8 +328,36 @@ nameTag.className="nameLabel"
 nameTag.innerText=p.name
 div.appendChild(nameTag)
 
-// Click to select for editing
+// Hover actions (edit/delete)
 let origIndex=people.indexOf(p)
+let actions=document.createElement("div")
+actions.className="hover-actions"
+
+let editAction=document.createElement("button")
+editAction.className="edit-action"
+editAction.innerHTML='<i class="fa fa-pen"></i>'
+editAction.onclick=(e)=>{
+e.stopPropagation()
+selectPerson(origIndex)
+}
+
+let deleteAction=document.createElement("button")
+deleteAction.className="delete-action"
+deleteAction.innerHTML='<i class="fa fa-trash"></i>'
+deleteAction.onclick=(e)=>{
+e.stopPropagation()
+history.push(people.map(pp=>({...pp})))
+redoStack=[]
+people.splice(origIndex,1)
+if(editingIndex===origIndex) cancelEdit()
+else if(editingIndex>origIndex) editingIndex--
+render()
+}
+
+actions.appendChild(editAction)
+actions.appendChild(deleteAction)
+div.appendChild(actions)
+
 div.style.cursor="pointer"
 if(origIndex===editingIndex) div.classList.add("personSelected")
 
@@ -331,17 +394,27 @@ document.getElementById("heightCm").value=Math.round(p.height)
 document.getElementById("slider").value=Math.round(p.height)
 document.getElementById("sliderValue").textContent=Math.round(p.height)+' cm'
 
-// Set avatar tab
+// Set avatar tab, color, and variant
+let tabName=p.avatarType||"male"
+selectedAvatarVariant=p.avatarVariant||(tabName+"2")
+selectedAvatarColor=p.avatarColor||"#F39C12"
+
 let tabs=document.querySelectorAll(".avatar-tab")
 tabs.forEach(t=>{
 t.classList.remove("active")
-if(t.dataset.tab===p.avatarType) t.classList.add("active")
+if(t.dataset.tab===tabName) t.classList.add("active")
 })
 document.getElementById("avatarMale").style.display="none"
 document.getElementById("avatarFemale").style.display="none"
 document.getElementById("avatarChild").style.display="none"
-let tabName=p.avatarType||"male"
 document.getElementById("avatar"+tabName.charAt(0).toUpperCase()+tabName.slice(1)).style.display="grid"
+
+// Update color picker selection
+document.querySelectorAll(".color-dot").forEach(d=>{
+d.classList.remove("selected")
+if(d.dataset.color===selectedAvatarColor) d.classList.add("selected")
+})
+buildAvatarGrids()
 
 // Change button text
 document.getElementById("addBtn").innerHTML='<i class="fa fa-save"></i> Save Changes'
