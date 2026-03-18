@@ -21,6 +21,14 @@ let divider=document.createElement("div")
 divider.className="scaleDivider"
 scale.appendChild(divider)
 
+// Add 0 mark at the base line (floor)
+let zeroMark=document.createElement("div")
+zeroMark.className="scaleMark zeroMark"
+zeroMark.innerHTML='<span class="scaleFt">0\'0"</span>'
+  +'<span class="scaleLine"></span>'
+  +'<span class="scaleCm">0 cm</span>'
+scale.appendChild(zeroMark)
+
 for(let inches=24; inches<=108; inches+=6){
 
 let feet=Math.floor(inches/12)
@@ -123,9 +131,12 @@ let inch=parseFloat(document.getElementById("inch").value)
 height=Math.round((ft*30.48)+(inch*2.54))
 }
 
-let file=document.getElementById("photo").files[0]
+// Use the data URL from photo preview if available
 let img=null
-if(file) img=URL.createObjectURL(file)
+let previewImg=document.getElementById("photoPreviewImg")
+if(previewImg && previewImg.src && document.getElementById("photoPreview").style.display!=="none"){
+img=previewImg.src
+}
 
 // Get selected avatar type and color
 let avatarType="male"
@@ -153,6 +164,8 @@ people.push({name,height,img,avatarType,avatarVariant,avatarColor})
 
 document.getElementById("name").value=""
 document.getElementById("photo").value=""
+document.getElementById("photoPreview").style.display="none"
+document.getElementById("photoPreviewImg").src=""
 render()
 
 }

@@ -63,3 +63,25 @@ Edit and delete icons when cursor Kisi avatar  pr jata hai
 Matlb avatar ko click krny pr b edit or del kr skty ar click kry bina b agr us pr cursor jata to ye 2 options in a small box sho ho head top pr neechy ni
 
 Ar Jo person k name ar height show Hoti wo b head to pr ho neechy nhi, ar Jo head top pr line ho small to Thora thin ho itna bold ni
+----------------------
+done- Starst comparing heights box ki shape wesi hi ho jesi Add peron box ki to keep it smooth
+
+done- scale start 2' jo hai wo base line pr, us k neechy hum agr o show krwa dy for both ft and cm.  base line pr jo dark line hai na aik tum n rkhi seperation k liy bht achi hai wo usi pr isko hona chahiy
+
+done - avtars section should be like dropdown imean. just heading show ho choose avtar usko select kry to neechy dropdown open ho jaye for male, female and child jesy abi hai 
+
+done - Ar ye avtar colors bs 6 rkhny hain next is k sath hi aik color icon show krwana hai jo color selection k liy use ho ga, wo example site jo share kri the us s hint mil jaye ga, ar isy chhose avtar section k opr rkhna hai 
+
+done - hum different avtark k liy different color pick kr skty ho, but is m aik ka jo select kr rhy wo sb pr implement ho rha ar avtars bs 4 e hain hum n 12 krny tht for each like 12 for male 12 for female and 12 for child
+
+photo upload krny pr ye wo photo nhi blky avtar hi show krwa rha hai
+
+done - ar nechy jo results box show ho rha usy itna wide nhi rkhna usko align krrna hai scacle box k sath matlb usi k neechy bs left details panel ki trf na jaye
+
+ar haa ye jo top scale 9' and cm pr blue color aa rha ye nhi krn aye sari side same e ho aik hi color m jesy neechy s hai partition k liy
+
+done - person ya avtar jo scale pr show hota us k name height ki trah e show ho peechy whit box ki zrorat nhi
+
+ye jo head top line hai ye head ko touch krni chahiy
+
+image download krny pr neechy results ni show krwa rha
