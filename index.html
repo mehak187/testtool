@@ -66,6 +66,21 @@
 <span class="slider-cm" id="sliderValue">170 cm</span>
 </div>
 
+<!-- Color Picker -->
+<label>Color</label>
+<div class="color-picker" id="colorPicker">
+<div class="color-dot selected" data-color="#F39C12" style="background:#F39C12"></div>
+<div class="color-dot" data-color="#E74C3C" style="background:#E74C3C"></div>
+<div class="color-dot" data-color="#1ABC9C" style="background:#1ABC9C"></div>
+<div class="color-dot" data-color="#8E44AD" style="background:#8E44AD"></div>
+<div class="color-dot" data-color="#2563EB" style="background:#2563EB"></div>
+<div class="color-dot" data-color="#27AE60" style="background:#27AE60"></div>
+<div class="color-dot color-custom" id="customColorBtn" title="Custom color">
+<i class="fa fa-palette"></i>
+<input type="color" id="customColorInput" value="#FF6B6B">
+</div>
+</div>
+
 <div class="avatar-dropdown">
 <div class="avatar-dropdown-header" id="avatarDropdownToggle">
 <span><i class="fa fa-user"></i> Choose Avatar</span>
@@ -76,18 +91,6 @@
 <button class="avatar-tab active" data-tab="male">Male</button>
 <button class="avatar-tab" data-tab="female">Female</button>
 <button class="avatar-tab" data-tab="child">Child</button>
-</div>
-
-<!-- Color Picker -->
-<div class="color-picker" id="colorPicker">
-<div class="color-dot selected" data-color="#F39C12" style="background:#F39C12"></div>
-<div class="color-dot" data-color="#E74C3C" style="background:#E74C3C"></div>
-<div class="color-dot" data-color="#1ABC9C" style="background:#1ABC9C"></div>
-<div class="color-dot" data-color="#8E44AD" style="background:#8E44AD"></div>
-<div class="color-dot" data-color="#E91E90" style="background:#E91E90"></div>
-<div class="color-dot" data-color="#6C3483" style="background:#6C3483"></div>
-<div class="color-dot" data-color="#2563EB" style="background:#2563EB"></div>
-<div class="color-dot" data-color="#27AE60" style="background:#27AE60"></div>
 </div>
 
 <!-- Avatar SVG Grid -->
@@ -177,14 +180,30 @@ document.querySelectorAll('.avatar-tab').forEach(tab => {
 });
 
 // Color picker
-document.querySelectorAll('.color-dot').forEach(dot => {
+document.querySelectorAll('.color-dot:not(.color-custom)').forEach(dot => {
   dot.onclick = () => {
     document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
     dot.classList.add('selected');
-    // Update avatar previews with new color
     updateAvatarColors(dot.dataset.color);
   };
 });
+
+// Custom color picker
+const customColorInput = document.getElementById('customColorInput');
+const customColorBtn = document.getElementById('customColorBtn');
+customColorBtn.onclick = (e) => {
+  customColorInput.click();
+};
+customColorInput.oninput = (e) => {
+  e.stopPropagation();
+  let color = customColorInput.value;
+  customColorBtn.style.background = color;
+  customColorBtn.dataset.color = color;
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+  customColorBtn.classList.add('selected');
+  updateAvatarColors(color);
+};
+customColorInput.onclick = (e) => e.stopPropagation();
 
 // Share menu toggle
 document.querySelector('.share-toggle').onclick = (e) => {

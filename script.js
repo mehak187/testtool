@@ -158,7 +158,7 @@ render()
 }
 
 // SVG silhouette generators — single color fill
-// Male variants: slim, average, athletic, heavy
+// Male variants (12)
 function makeMaleSVG1(c){ // slim
 return '<svg viewBox="0 0 100 203" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="18" fill="'+c+'"/><rect x="35" y="42" width="30" height="65" rx="10" fill="'+c+'"/><rect x="25" y="47" width="14" height="48" rx="5" fill="'+c+'"/><rect x="61" y="47" width="14" height="48" rx="5" fill="'+c+'"/><rect x="36" y="105" width="13" height="90" rx="5" fill="'+c+'"/><rect x="51" y="105" width="13" height="90" rx="5" fill="'+c+'"/><ellipse cx="42" cy="198" rx="10" ry="5" fill="'+c+'"/><ellipse cx="58" cy="198" rx="10" ry="5" fill="'+c+'"/></svg>'
 }
@@ -171,8 +171,32 @@ return '<svg viewBox="0 0 100 211" xmlns="http://www.w3.org/2000/svg"><circle cx
 function makeMaleSVG4(c){ // heavy
 return '<svg viewBox="0 0 100 208" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="20" fill="'+c+'"/><ellipse cx="50" cy="82" rx="28" ry="40" fill="'+c+'"/><rect x="18" y="50" width="18" height="52" rx="7" fill="'+c+'"/><rect x="64" y="50" width="18" height="52" rx="7" fill="'+c+'"/><rect x="30" y="118" width="17" height="82" rx="7" fill="'+c+'"/><rect x="53" y="118" width="17" height="82" rx="7" fill="'+c+'"/><ellipse cx="38" cy="203" rx="12" ry="5" fill="'+c+'"/><ellipse cx="62" cy="203" rx="12" ry="5" fill="'+c+'"/></svg>'
 }
+function makeMaleSVG5(c){ // tall lanky
+return '<svg viewBox="0 0 100 215" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="17" fill="'+c+'"/><rect x="37" y="39" width="26" height="72" rx="9" fill="'+c+'"/><rect x="27" y="44" width="13" height="50" rx="5" fill="'+c+'"/><rect x="60" y="44" width="13" height="50" rx="5" fill="'+c+'"/><rect x="38" y="109" width="11" height="98" rx="5" fill="'+c+'"/><rect x="51" y="109" width="11" height="98" rx="5" fill="'+c+'"/><ellipse cx="43" cy="210" rx="9" ry="4" fill="'+c+'"/><ellipse cx="57" cy="210" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG6(c){ // bodybuilder v-shape
+return '<svg viewBox="0 0 100 210" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="20" fill="'+c+'"/><path d="M22 44 Q28 40 50 42 Q72 40 78 44 L68 118 Q58 122 50 122 Q42 122 32 118 Z" fill="'+c+'"/><rect x="12" y="44" width="20" height="56" rx="8" fill="'+c+'"/><rect x="68" y="44" width="20" height="56" rx="8" fill="'+c+'"/><rect x="33" y="118" width="16" height="85" rx="6" fill="'+c+'"/><rect x="51" y="118" width="16" height="85" rx="6" fill="'+c+'"/><ellipse cx="41" cy="206" rx="11" ry="4" fill="'+c+'"/><ellipse cx="59" cy="206" rx="11" ry="4" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG7(c){ // dad bod
+return '<svg viewBox="0 0 100 207" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="20" fill="'+c+'"/><rect x="28" y="44" width="44" height="50" rx="14" fill="'+c+'"/><ellipse cx="50" cy="95" rx="24" ry="22" fill="'+c+'"/><rect x="18" y="48" width="16" height="48" rx="6" fill="'+c+'"/><rect x="66" y="48" width="16" height="48" rx="6" fill="'+c+'"/><rect x="32" y="114" width="15" height="86" rx="6" fill="'+c+'"/><rect x="53" y="114" width="15" height="86" rx="6" fill="'+c+'"/><ellipse cx="39" cy="202" rx="11" ry="5" fill="'+c+'"/><ellipse cx="61" cy="202" rx="11" ry="5" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG8(c){ // runner lean
+return '<svg viewBox="0 0 100 208" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><rect x="34" y="40" width="32" height="62" rx="10" fill="'+c+'"/><rect x="24" y="44" width="14" height="46" rx="5" fill="'+c+'"/><rect x="62" y="44" width="14" height="46" rx="5" fill="'+c+'"/><rect x="35" y="100" width="13" height="100" rx="5" fill="'+c+'"/><rect x="52" y="100" width="13" height="100" rx="5" fill="'+c+'"/><ellipse cx="41" cy="203" rx="10" ry="5" fill="'+c+'"/><ellipse cx="59" cy="203" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG9(c){ // broad casual
+return '<svg viewBox="0 0 100 206" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="19" fill="'+c+'"/><path d="M28 43 Q30 40 50 42 Q70 40 72 43 L70 110 Q60 116 50 116 Q40 116 30 110 Z" fill="'+c+'"/><rect x="18" y="46" width="16" height="52" rx="6" fill="'+c+'"/><rect x="66" y="46" width="16" height="52" rx="6" fill="'+c+'"/><rect x="34" y="112" width="14" height="86" rx="6" fill="'+c+'"/><rect x="52" y="112" width="14" height="86" rx="6" fill="'+c+'"/><ellipse cx="41" cy="201" rx="10" ry="5" fill="'+c+'"/><ellipse cx="59" cy="201" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG10(c){ // elderly slightly hunched
+return '<svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg"><circle cx="52" cy="22" r="18" fill="'+c+'"/><path d="M34 42 Q32 44 35 75 L38 108 Q46 114 54 114 Q62 114 68 108 L70 68 Q72 44 68 42 Z" fill="'+c+'"/><rect x="22" y="48" width="15" height="46" rx="5" fill="'+c+'"/><rect x="64" y="46" width="15" height="46" rx="5" fill="'+c+'"/><rect x="36" y="110" width="14" height="82" rx="6" fill="'+c+'"/><rect x="52" y="110" width="14" height="82" rx="6" fill="'+c+'"/><ellipse cx="43" cy="195" rx="10" ry="5" fill="'+c+'"/><ellipse cx="59" cy="195" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG11(c){ // teen slim
+return '<svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="17" fill="'+c+'"/><rect x="36" y="39" width="28" height="60" rx="10" fill="'+c+'"/><rect x="26" y="43" width="13" height="42" rx="5" fill="'+c+'"/><rect x="61" y="43" width="13" height="42" rx="5" fill="'+c+'"/><rect x="37" y="97" width="12" height="96" rx="5" fill="'+c+'"/><rect x="51" y="97" width="12" height="96" rx="5" fill="'+c+'"/><ellipse cx="43" cy="196" rx="9" ry="4" fill="'+c+'"/><ellipse cx="57" cy="196" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeMaleSVG12(c){ // formal suit silhouette
+return '<svg viewBox="0 0 100 210" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="22" r="19" fill="'+c+'"/><path d="M30 43 L26 48 Q28 60 32 80 L34 118 Q42 122 50 122 Q58 122 66 118 L68 80 Q72 60 74 48 L70 43 Z" fill="'+c+'"/><rect x="18" y="46" width="15" height="50" rx="6" fill="'+c+'"/><rect x="67" y="46" width="15" height="50" rx="6" fill="'+c+'"/><rect x="34" y="118" width="14" height="84" rx="6" fill="'+c+'"/><rect x="52" y="118" width="14" height="84" rx="6" fill="'+c+'"/><ellipse cx="41" cy="205" rx="10" ry="5" fill="'+c+'"/><ellipse cx="59" cy="205" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
 
-// Female variants: slim, average, curvy, formal
+// Female variants (12)
 function makeFemaleSVG1(c){ // slim
 return '<svg viewBox="0 0 100 204" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="17" fill="'+c+'"/><path d="M36 38 Q32 40 34 70 L38 110 Q44 115 50 115 Q56 115 62 110 L66 70 Q68 40 64 38 Z" fill="'+c+'"/><rect x="24" y="42" width="14" height="44" rx="5" fill="'+c+'"/><rect x="62" y="42" width="14" height="44" rx="5" fill="'+c+'"/><rect x="37" y="110" width="12" height="88" rx="5" fill="'+c+'"/><rect x="51" y="110" width="12" height="88" rx="5" fill="'+c+'"/><ellipse cx="43" cy="200" rx="9" ry="4" fill="'+c+'"/><ellipse cx="57" cy="200" rx="9" ry="4" fill="'+c+'"/></svg>'
 }
@@ -185,25 +209,86 @@ return '<svg viewBox="0 0 100 208" xmlns="http://www.w3.org/2000/svg"><circle cx
 function makeFemaleSVG4(c){ // dress/formal
 return '<svg viewBox="0 0 100 206" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M34 40 L30 46 Q28 60 32 75 L20 200 Q35 206 50 206 Q65 206 80 200 L68 75 Q72 60 70 46 L66 40 Z" fill="'+c+'"/><rect x="20" y="44" width="14" height="44" rx="5" fill="'+c+'"/><rect x="66" y="44" width="14" height="44" rx="5" fill="'+c+'"/></svg>'
 }
+function makeFemaleSVG5(c){ // athletic
+return '<svg viewBox="0 0 100 207" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M30 40 Q32 38 50 40 Q68 38 70 40 L66 115 Q58 120 50 120 Q42 120 34 115 Z" fill="'+c+'"/><rect x="18" y="42" width="16" height="50" rx="6" fill="'+c+'"/><rect x="66" y="42" width="16" height="50" rx="6" fill="'+c+'"/><rect x="36" y="115" width="13" height="85" rx="5" fill="'+c+'"/><rect x="51" y="115" width="13" height="85" rx="5" fill="'+c+'"/><ellipse cx="42" cy="202" rx="10" ry="5" fill="'+c+'"/><ellipse cx="58" cy="202" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG6(c){ // petite
+return '<svg viewBox="0 0 100 198" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="16" fill="'+c+'"/><path d="M36 38 L32 45 L38 105 Q44 110 50 110 Q56 110 62 105 L68 45 L64 38 Z" fill="'+c+'"/><rect x="24" y="40" width="12" height="40" rx="5" fill="'+c+'"/><rect x="64" y="40" width="12" height="40" rx="5" fill="'+c+'"/><rect x="38" y="106" width="11" height="84" rx="5" fill="'+c+'"/><rect x="51" y="106" width="11" height="84" rx="5" fill="'+c+'"/><ellipse cx="43" cy="193" rx="9" ry="4" fill="'+c+'"/><ellipse cx="57" cy="193" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG7(c){ // tall elegant
+return '<svg viewBox="0 0 100 212" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="17" fill="'+c+'"/><path d="M35 38 L30 46 L36 118 Q43 122 50 122 Q57 122 64 118 L70 46 L65 38 Z" fill="'+c+'"/><rect x="20" y="42" width="14" height="48" rx="5" fill="'+c+'"/><rect x="66" y="42" width="14" height="48" rx="5" fill="'+c+'"/><rect x="37" y="118" width="12" height="88" rx="5" fill="'+c+'"/><rect x="51" y="118" width="12" height="88" rx="5" fill="'+c+'"/><ellipse cx="43" cy="208" rx="9" ry="4" fill="'+c+'"/><ellipse cx="57" cy="208" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG8(c){ // plus size
+return '<svg viewBox="0 0 100 206" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M28 40 L24 50 Q26 75 30 90 Q24 100 28 120 Q40 128 50 128 Q60 128 72 120 Q76 100 70 90 Q74 75 76 50 L72 40 Z" fill="'+c+'"/><rect x="16" y="44" width="15" height="46" rx="5" fill="'+c+'"/><rect x="69" y="44" width="15" height="46" rx="5" fill="'+c+'"/><rect x="33" y="122" width="15" height="76" rx="6" fill="'+c+'"/><rect x="52" y="122" width="15" height="76" rx="6" fill="'+c+'"/><ellipse cx="40" cy="201" rx="11" ry="5" fill="'+c+'"/><ellipse cx="60" cy="201" rx="11" ry="5" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG9(c){ // long skirt
+return '<svg viewBox="0 0 100 208" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M34 40 L30 46 Q30 60 34 75 L28 202 Q40 208 50 208 Q60 208 72 202 L66 75 Q70 60 70 46 L66 40 Z" fill="'+c+'"/><rect x="20" y="44" width="14" height="44" rx="5" fill="'+c+'"/><rect x="66" y="44" width="14" height="44" rx="5" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG10(c){ // mini dress
+return '<svg viewBox="0 0 100 207" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M32 40 L28 48 Q26 60 30 75 L24 120 Q38 126 50 126 Q62 126 76 120 L70 75 Q74 60 72 48 L68 40 Z" fill="'+c+'"/><rect x="20" y="44" width="14" height="44" rx="5" fill="'+c+'"/><rect x="66" y="44" width="14" height="44" rx="5" fill="'+c+'"/><rect x="36" y="120" width="13" height="80" rx="5" fill="'+c+'"/><rect x="51" y="120" width="13" height="80" rx="5" fill="'+c+'"/><ellipse cx="42" cy="202" rx="10" ry="5" fill="'+c+'"/><ellipse cx="58" cy="202" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG11(c){ // teen girl
+return '<svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="16" fill="'+c+'"/><path d="M36 38 L32 44 L38 108 Q44 112 50 112 Q56 112 62 108 L68 44 L64 38 Z" fill="'+c+'"/><rect x="24" y="40" width="12" height="40" rx="5" fill="'+c+'"/><rect x="64" y="40" width="12" height="40" rx="5" fill="'+c+'"/><rect x="38" y="108" width="11" height="84" rx="5" fill="'+c+'"/><rect x="51" y="108" width="11" height="84" rx="5" fill="'+c+'"/><ellipse cx="43" cy="195" rx="9" ry="4" fill="'+c+'"/><ellipse cx="57" cy="195" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeFemaleSVG12(c){ // wide hip
+return '<svg viewBox="0 0 100 207" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="20" r="18" fill="'+c+'"/><path d="M34 40 L30 48 Q32 65 36 78 L28 118 Q40 124 50 124 Q60 124 72 118 L64 78 Q68 65 70 48 L66 40 Z" fill="'+c+'"/><rect x="20" y="44" width="14" height="44" rx="5" fill="'+c+'"/><rect x="66" y="44" width="14" height="44" rx="5" fill="'+c+'"/><rect x="34" y="118" width="14" height="82" rx="6" fill="'+c+'"/><rect x="52" y="118" width="14" height="82" rx="6" fill="'+c+'"/><ellipse cx="41" cy="202" rx="10" ry="5" fill="'+c+'"/><ellipse cx="59" cy="202" rx="10" ry="5" fill="'+c+'"/></svg>'
+}
 
-// Child variants
-function makeChildSVG1(c){ // small
+// Child variants (12)
+function makeChildSVG1(c){ // small toddler
 return '<svg viewBox="0 0 80 170" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="24" r="20" fill="'+c+'"/><rect x="24" y="46" width="32" height="55" rx="10" fill="'+c+'"/><rect x="14" y="50" width="14" height="38" rx="5" fill="'+c+'"/><rect x="52" y="50" width="14" height="38" rx="5" fill="'+c+'"/><rect x="26" y="98" width="12" height="65" rx="5" fill="'+c+'"/><rect x="42" y="98" width="12" height="65" rx="5" fill="'+c+'"/><ellipse cx="32" cy="166" rx="9" ry="4" fill="'+c+'"/><ellipse cx="48" cy="166" rx="9" ry="4" fill="'+c+'"/></svg>'
 }
-function makeChildSVG2(c){ // average
+function makeChildSVG2(c){ // average kid
 return '<svg viewBox="0 0 80 178" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="24" r="22" fill="'+c+'"/><rect x="22" y="48" width="36" height="58" rx="12" fill="'+c+'"/><rect x="12" y="52" width="15" height="40" rx="5" fill="'+c+'"/><rect x="53" y="52" width="15" height="40" rx="5" fill="'+c+'"/><rect x="25" y="104" width="13" height="68" rx="5" fill="'+c+'"/><rect x="42" y="104" width="13" height="68" rx="5" fill="'+c+'"/><ellipse cx="31" cy="174" rx="10" ry="4" fill="'+c+'"/><ellipse cx="49" cy="174" rx="10" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG3(c){ // chubby toddler
+return '<svg viewBox="0 0 80 165" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="24" r="22" fill="'+c+'"/><ellipse cx="40" cy="70" rx="22" ry="28" fill="'+c+'"/><rect x="12" y="50" width="14" height="34" rx="5" fill="'+c+'"/><rect x="54" y="50" width="14" height="34" rx="5" fill="'+c+'"/><rect x="26" y="95" width="12" height="62" rx="5" fill="'+c+'"/><rect x="42" y="95" width="12" height="62" rx="5" fill="'+c+'"/><ellipse cx="32" cy="160" rx="9" ry="5" fill="'+c+'"/><ellipse cx="48" cy="160" rx="9" ry="5" fill="'+c+'"/></svg>'
+}
+function makeChildSVG4(c){ // slim kid
+return '<svg viewBox="0 0 80 175" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="22" r="19" fill="'+c+'"/><rect x="28" y="43" width="24" height="55" rx="8" fill="'+c+'"/><rect x="16" y="47" width="14" height="36" rx="5" fill="'+c+'"/><rect x="50" y="47" width="14" height="36" rx="5" fill="'+c+'"/><rect x="29" y="96" width="10" height="72" rx="4" fill="'+c+'"/><rect x="41" y="96" width="10" height="72" rx="4" fill="'+c+'"/><ellipse cx="34" cy="170" rx="8" ry="4" fill="'+c+'"/><ellipse cx="46" cy="170" rx="8" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG5(c){ // girl with dress
+return '<svg viewBox="0 0 80 175" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="22" r="20" fill="'+c+'"/><path d="M28 44 L24 48 Q26 60 28 72 L20 110 Q30 116 40 116 Q50 116 60 110 L52 72 Q54 60 56 48 L52 44 Z" fill="'+c+'"/><rect x="14" y="46" width="13" height="34" rx="5" fill="'+c+'"/><rect x="53" y="46" width="13" height="34" rx="5" fill="'+c+'"/><rect x="28" y="110" width="10" height="58" rx="4" fill="'+c+'"/><rect x="42" y="110" width="10" height="58" rx="4" fill="'+c+'"/><ellipse cx="33" cy="170" rx="8" ry="4" fill="'+c+'"/><ellipse cx="47" cy="170" rx="8" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG6(c){ // pre-teen boy
+return '<svg viewBox="0 0 80 185" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="22" r="19" fill="'+c+'"/><rect x="25" y="43" width="30" height="58" rx="10" fill="'+c+'"/><rect x="15" y="47" width="14" height="40" rx="5" fill="'+c+'"/><rect x="51" y="47" width="14" height="40" rx="5" fill="'+c+'"/><rect x="27" y="99" width="12" height="78" rx="5" fill="'+c+'"/><rect x="41" y="99" width="12" height="78" rx="5" fill="'+c+'"/><ellipse cx="33" cy="180" rx="9" ry="4" fill="'+c+'"/><ellipse cx="47" cy="180" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG7(c){ // baby/infant
+return '<svg viewBox="0 0 80 150" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="26" r="24" fill="'+c+'"/><ellipse cx="40" cy="72" rx="22" ry="26" fill="'+c+'"/><rect x="12" y="56" width="14" height="28" rx="5" fill="'+c+'"/><rect x="54" y="56" width="14" height="28" rx="5" fill="'+c+'"/><rect x="26" y="95" width="12" height="48" rx="5" fill="'+c+'"/><rect x="42" y="95" width="12" height="48" rx="5" fill="'+c+'"/><ellipse cx="32" cy="146" rx="9" ry="4" fill="'+c+'"/><ellipse cx="48" cy="146" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG8(c){ // sporty kid
+return '<svg viewBox="0 0 80 178" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="22" r="19" fill="'+c+'"/><path d="M24 43 Q28 40 40 42 Q52 40 56 43 L54 100 Q48 104 40 104 Q32 104 26 100 Z" fill="'+c+'"/><rect x="14" y="45" width="14" height="40" rx="5" fill="'+c+'"/><rect x="52" y="45" width="14" height="40" rx="5" fill="'+c+'"/><rect x="27" y="100" width="11" height="72" rx="5" fill="'+c+'"/><rect x="42" y="100" width="11" height="72" rx="5" fill="'+c+'"/><ellipse cx="32" cy="174" rx="9" ry="4" fill="'+c+'"/><ellipse cx="48" cy="174" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG9(c){ // pre-teen girl
+return '<svg viewBox="0 0 80 182" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="22" r="18" fill="'+c+'"/><path d="M28 42 L24 48 L32 108 Q36 112 40 112 Q44 112 48 108 L56 48 L52 42 Z" fill="'+c+'"/><rect x="14" y="44" width="14" height="38" rx="5" fill="'+c+'"/><rect x="52" y="44" width="14" height="38" rx="5" fill="'+c+'"/><rect x="28" y="108" width="11" height="68" rx="5" fill="'+c+'"/><rect x="41" y="108" width="11" height="68" rx="5" fill="'+c+'"/><ellipse cx="33" cy="178" rx="9" ry="4" fill="'+c+'"/><ellipse cx="47" cy="178" rx="9" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG10(c){ // stocky kid
+return '<svg viewBox="0 0 80 176" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="24" r="21" fill="'+c+'"/><rect x="20" y="47" width="40" height="56" rx="14" fill="'+c+'"/><rect x="10" y="50" width="15" height="38" rx="5" fill="'+c+'"/><rect x="55" y="50" width="15" height="38" rx="5" fill="'+c+'"/><rect x="24" y="101" width="14" height="68" rx="6" fill="'+c+'"/><rect x="42" y="101" width="14" height="68" rx="6" fill="'+c+'"/><ellipse cx="31" cy="172" rx="10" ry="4" fill="'+c+'"/><ellipse cx="49" cy="172" rx="10" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG11(c){ // girl skirt
+return '<svg viewBox="0 0 80 178" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="22" r="19" fill="'+c+'"/><path d="M28 43 L26 50 Q28 60 30 70 L22 112 Q32 118 40 118 Q48 118 58 112 L50 70 Q52 60 54 50 L52 43 Z" fill="'+c+'"/><rect x="16" y="46" width="13" height="34" rx="5" fill="'+c+'"/><rect x="51" y="46" width="13" height="34" rx="5" fill="'+c+'"/><rect x="28" y="112" width="11" height="60" rx="4" fill="'+c+'"/><rect x="41" y="112" width="11" height="60" rx="4" fill="'+c+'"/><ellipse cx="33" cy="174" rx="8" ry="4" fill="'+c+'"/><ellipse cx="47" cy="174" rx="8" ry="4" fill="'+c+'"/></svg>'
+}
+function makeChildSVG12(c){ // tall pre-teen
+return '<svg viewBox="0 0 80 190" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="22" r="18" fill="'+c+'"/><rect x="26" y="42" width="28" height="60" rx="10" fill="'+c+'"/><rect x="16" y="46" width="13" height="42" rx="5" fill="'+c+'"/><rect x="51" y="46" width="13" height="42" rx="5" fill="'+c+'"/><rect x="28" y="100" width="11" height="82" rx="5" fill="'+c+'"/><rect x="41" y="100" width="11" height="82" rx="5" fill="'+c+'"/><ellipse cx="33" cy="185" rx="9" ry="4" fill="'+c+'"/><ellipse cx="47" cy="185" rx="9" ry="4" fill="'+c+'"/></svg>'
 }
 
 // Avatar variant registry
 const avatarVariants = {
 male1: makeMaleSVG1, male2: makeMaleSVG2, male3: makeMaleSVG3, male4: makeMaleSVG4,
+male5: makeMaleSVG5, male6: makeMaleSVG6, male7: makeMaleSVG7, male8: makeMaleSVG8,
+male9: makeMaleSVG9, male10: makeMaleSVG10, male11: makeMaleSVG11, male12: makeMaleSVG12,
 female1: makeFemaleSVG1, female2: makeFemaleSVG2, female3: makeFemaleSVG3, female4: makeFemaleSVG4,
-child1: makeChildSVG1, child2: makeChildSVG2
+female5: makeFemaleSVG5, female6: makeFemaleSVG6, female7: makeFemaleSVG7, female8: makeFemaleSVG8,
+female9: makeFemaleSVG9, female10: makeFemaleSVG10, female11: makeFemaleSVG11, female12: makeFemaleSVG12,
+child1: makeChildSVG1, child2: makeChildSVG2, child3: makeChildSVG3, child4: makeChildSVG4,
+child5: makeChildSVG5, child6: makeChildSVG6, child7: makeChildSVG7, child8: makeChildSVG8,
+child9: makeChildSVG9, child10: makeChildSVG10, child11: makeChildSVG11, child12: makeChildSVG12
 }
+
+const PREVIEW_COLOR = "#2C3E50"
 
 // Build avatar selection grids with SVG thumbnails
 function buildAvatarGrids(){
-let color = selectedAvatarColor
 let maleGrid = document.getElementById("avatarMale")
 let femaleGrid = document.getElementById("avatarFemale")
 let childGrid = document.getElementById("avatarChild")
@@ -212,11 +297,11 @@ maleGrid.innerHTML=""
 femaleGrid.innerHTML=""
 childGrid.innerHTML=""
 
-;["male1","male2","male3","male4"].forEach((v,i)=>{
+;["male1","male2","male3","male4","male5","male6","male7","male8","male9","male10","male11","male12"].forEach((v)=>{
 let div = document.createElement("div")
 div.className = "avatar" + (v===selectedAvatarVariant?" selected":"")
 div.dataset.variant = v
-div.innerHTML = avatarVariants[v](color)
+div.innerHTML = avatarVariants[v](PREVIEW_COLOR)
 div.onclick = ()=>{
 document.querySelectorAll(".avatar").forEach(x=>x.classList.remove("selected"))
 div.classList.add("selected")
@@ -225,11 +310,11 @@ selectedAvatarVariant = v
 maleGrid.appendChild(div)
 })
 
-;["female1","female2","female3","female4"].forEach((v,i)=>{
+;["female1","female2","female3","female4","female5","female6","female7","female8","female9","female10","female11","female12"].forEach((v)=>{
 let div = document.createElement("div")
 div.className = "avatar" + (v===selectedAvatarVariant?" selected":"")
 div.dataset.variant = v
-div.innerHTML = avatarVariants[v](color)
+div.innerHTML = avatarVariants[v](PREVIEW_COLOR)
 div.onclick = ()=>{
 document.querySelectorAll(".avatar").forEach(x=>x.classList.remove("selected"))
 div.classList.add("selected")
@@ -238,11 +323,11 @@ selectedAvatarVariant = v
 femaleGrid.appendChild(div)
 })
 
-;["child1","child2"].forEach((v,i)=>{
+;["child1","child2","child3","child4","child5","child6","child7","child8","child9","child10","child11","child12"].forEach((v)=>{
 let div = document.createElement("div")
 div.className = "avatar" + (v===selectedAvatarVariant?" selected":"")
 div.dataset.variant = v
-div.innerHTML = avatarVariants[v](color)
+div.innerHTML = avatarVariants[v](PREVIEW_COLOR)
 div.onclick = ()=>{
 document.querySelectorAll(".avatar").forEach(x=>x.classList.remove("selected"))
 div.classList.add("selected")
@@ -254,7 +339,6 @@ childGrid.appendChild(div)
 
 function updateAvatarColors(color){
 selectedAvatarColor = color
-buildAvatarGrids()
 }
 
 function render(){
